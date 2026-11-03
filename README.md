@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coffeeish
 
-## Getting Started
+Site de présentation d'un café, construit avec **Next.js, TypeScript et GSAP**. Le projet explore une direction visuelle éditoriale, une introduction vidéo et des transitions d'images au défilement.
 
-First, run the development server:
+**[Voir la démo](https://coffeeish.vercel.app)** · [Animation au défilement](src/components/ScrollStage.tsx) · [Page d'accueil](src/app/page.tsx)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Ce que le projet montre
+
+- Animation de masques SVG avec une timeline GSAP et ScrollTrigger dans `ScrollStage`.
+- Composition de composants réutilisables pour les apparitions, le texte, le carrousel et les transitions de page.
+- Navigation partagée entre les pages accueil, menu, présentation et contact.
+- Métadonnées Next.js et Open Graph dans les layouts.
+- Styles responsive avec Tailwind CSS, défilement Lenis et animations Framer Motion.
+
+## Structure
+
+```text
+src/app/                 Routes et layouts Next.js
+src/components/          Navigation, transitions et composants animés
+public/images/           Photographies utilisées par le site
+public/hero-video.mp4    Vidéo de présentation
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Un choix technique à examiner
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+[`ScrollStage.tsx`](src/components/ScrollStage.tsx) génère des rectangles SVG et anime leur hauteur pour révéler les images. Le composant recalcule ScrollTrigger au redimensionnement et supprime les triggers lors du démontage. C'est le point d'entrée pour examiner la gestion du cycle de vie des animations.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Lancer en local
 
-## Learn More
+Prérequis : une version LTS de Node.js compatible avec Next.js 14 et npm.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git clone https://github.com/Wissko/coffeeish.git
+cd coffeeish
+npm ci
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ouvrir [localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Commande | Usage |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run lint` | Vérification ESLint |
+| `npm run build` | Compilation Next.js |
+| `npm start` | Servir la compilation |
 
-## Deploy on Vercel
+## Périmètre actuel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Ce dépôt présente une réalisation web ; sa présence dans ce portfolio ne suppose pas une relation client ou un mandat officiel avec l'établissement représenté.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Le loader utilise actuellement un délai fixe. Les performances vidéo, le comportement sur mobile et le mode de réduction des animations restent à mesurer. Aucune suite de tests automatisés ni workflow CI n'est présent dans le dépôt au moment de cette documentation.
